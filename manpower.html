@@ -213,26 +213,26 @@
       <tr>
         <td>${r.cluster}</td>
         <td>${r.manpower}</td>
-        <td>${r.req50.toFixed(2)}</td>
-        <td>${r.req100.toFixed(2)}</td>
+        <td>${r.req50}</td>
+        <td>${r.req100}</td>
         <td>${r.omaniHSEA}</td>
         <td>${r.roadSafety}</td>
         <td>${r.totalOmaniRS}</td>
         <td>${r.natShift}</td>
         <td>${r.expatHSEA}</td>
         <td>${r.onsite}</td>
-        <td class="${r.comp50 >= 0 ? 'compliance-pass' : 'compliance-fail'}">${r.comp50.toFixed(2)}</td>
-        <td class="${r.comp100 >= 0 ? 'compliance-pass' : 'compliance-fail'}">${r.comp100.toFixed(2)}</td>
+        <td class="${r.comp50 >= 0 ? 'compliance-pass' : 'compliance-fail'}">${r.comp50}</td>
+        <td class="${r.comp100 >= 0 ? 'compliance-pass' : 'compliance-fail'}">${r.comp100}</td>
       </tr>
     `).join('') || '<tr><td colspan="11" style="text-align:center;color:#8891a0;">No data available from the source sheet.</td></tr>';
 
     if (totals) {
       document.getElementById('complianceTotalRow').innerHTML = `
-        <td>TOTAL</td><td>${totals.manpower}</td><td>${totals.req50.toFixed(2)}</td><td>${totals.req100.toFixed(2)}</td>
+        <td>TOTAL</td><td>${totals.manpower}</td><td>${totals.req50}</td><td>${totals.req100}</td>
         <td>${totals.omaniHSEA}</td><td>${totals.roadSafety}</td><td>${totals.totalOmaniRS}</td><td>${totals.natShift}</td>
         <td>${totals.expatHSEA}</td><td>${totals.onsite}</td>
-        <td class="${totals.comp50 >= 0 ? 'compliance-pass' : 'compliance-fail'}">${totals.comp50.toFixed(2)}</td>
-        <td class="${totals.comp100 >= 0 ? 'compliance-pass' : 'compliance-fail'}">${totals.comp100.toFixed(2)}</td>`;
+        <td class="${totals.comp50 >= 0 ? 'compliance-pass' : 'compliance-fail'}">${totals.comp50}</td>
+        <td class="${totals.comp100 >= 0 ? 'compliance-pass' : 'compliance-fail'}">${totals.comp100}</td>`;
     }
   }
 
