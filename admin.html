@@ -363,6 +363,7 @@
         <button class="btn btn-ghost" onclick="sendTestEmail()">Send Test Email</button>
         <button class="btn btn-ghost" onclick="fixPhotoPermissions()">Fix Photo Permissions (make viewable by everyone)</button>
         <button class="btn btn-ghost" onclick="repairSheetHeaders()">Repair Missing Sheet Headers</button>
+        <button class="btn btn-ghost" onclick="runManpowerAudit()">Run Manpower Discrepancy Audit Now</button>
         <button class="btn btn-danger" onclick="removeSample()">Remove Sample/Template Data</button>
         <button class="btn btn-danger" onclick="confirmClearLog()">Clear System Log</button>
       </div>
@@ -615,6 +616,14 @@ function reinstallTriggers() {
 function sendTestEmail() {
   requireAdminKey('Send a test email to the HSE Manager?', function(key) {
     adminPost('sendTestEmail', {}, key).then(function(r) {
+      setActionStatus(r.success ? r.message : r.error, r.success ? 'ok' : 'err');
+    }).catch(function(err) { setActionStatus('Error: ' + err.message, 'err'); });
+  });
+}
+
+function runManpowerAudit() {
+  requireAdminKey('Run the Manpower discrepancy audit now? If discrepancies exist, Cluster Leads and the HSE Manager will be emailed immediately - this is not a dry run.', function(key) {
+    adminPost('runManpowerAudit', {}, key).then(function(r) {
       setActionStatus(r.success ? r.message : r.error, r.success ? 'ok' : 'err');
     }).catch(function(err) { setActionStatus('Error: ' + err.message, 'err'); });
   });
