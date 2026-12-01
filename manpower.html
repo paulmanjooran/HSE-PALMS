@@ -160,7 +160,12 @@
     anymore. Results are cached for 5 minutes for fast loading; click Refresh to force the absolute latest.
   </div>
   <div class="toprow">
-    <button id="refreshBtn" onclick="loadLive(true)">&#8635; Refresh (force live)</button>
+    <div style="text-align:left;">
+      <label style="display:block;font-size:10px;font-weight:700;color:#8891a0;text-transform:uppercase;margin-bottom:3px;">Month (optional)</label>
+      <input type="month" id="monthFilter" style="padding:8px 11px;border-radius:8px;border:1px solid rgba(0,0,0,0.1);font-size:13px;background:rgba(255,255,255,0.7);">
+    </div>
+    <button id="refreshBtn" onclick="loadLive(true)">&#8635; Load</button>
+    <button class="ghost-btn" onclick="clearMonthFilter()">Show Latest</button>
     <button class="ghost-btn" onclick="exportTableToCSV('#complianceTable', 'HSE_Manpower_Ratio')">&#8595; Compliance CSV</button>
     <button class="ghost-btn" onclick="exportToPDF('#manpowerExportCard', 'HSE_Manpower_Ratio')">&#8595; PDF (both tables)</button>
   </div>
@@ -252,25 +257,45 @@
     }
   }
 
+  function clearMonthFilter() {
+    document.getElementById('monthFilter').value = '';
+    loadLive(true);
+  }
+
   function loadLive(force) {
     const btn = document.getElementById('refreshBtn');
-    btn.disabled = true; btn.textContent = force ? 'Pulling live...' : 'Loading...';
+    const month = document.getElementById('monthFilter').value; // "" if left blank
+    btn.disabled = true; btn.textContent = 'Loading...';
     setStatus('Fetching from the source sheet...', 'ok');
 
-    fetch(BASE_URL + '?action=manpowerLiveSnapshot' + (force ? '&force=1' : ''))
+    const url = month
+      ? BASE_URL + '?action=manpowerForMonthLive&month=' + encodeURIComponent(month) + (force ? '&force=1' : '')
+      : BASE_URL + '?action=manpowerLiveSnapshot' + (force ? '&force=1' : '');
+
+    fetch(url)
       .then(r => r.json())
       .then(result => {
-        btn.disabled = false; btn.textContent = '\u21bb Refresh (force live)';
+        btn.disabled = false; btn.textContent = '\u21bb Load';
         if (!result.success) { setStatus('Error: ' + result.error, 'err'); return; }
+
+        if (month && result.data.rows.length === 0) {
+          renderCompliance([], null);
+          renderPersonnel([], null);
+          document.getElementById('fetchedNote').textContent = '';
+          setStatus('No data found in the source sheet for ' + month + ' - it may be a future month not yet filled in, or outside the sheet\'s range.', 'err');
+          return;
+        }
+
         renderCompliance(result.data.rows, result.data.totals);
         renderPersonnel(result.data.rows, result.data.totals);
         const fetchedAt = new Date(result.data.fetchedAt);
         document.getElementById('fetchedNote').textContent =
-          'Data as of: ' + fetchedAt.toLocaleString() + '  |  Backend version: ' + (result.data.codeVersion || 'UNKNOWN - old Code.gs still deployed');
-        setStatus('\u2713 Loaded from the source sheet.', 'ok');
+          'Data as of: ' + fetchedAt.toLocaleString() + '  |  Backend version: ' + (result.data.codeVersion || 'UNKNOWN - old Code.gs still deployed') +
+          (month ? '  |  Showing: ' + month : '  |  Showing: latest available month');
+        setStatus(month ? ('\u2713 Loaded ' + month + ' from the source sheet.') : '\u2713 Loaded latest from the source sheet.', 'ok');
       })
       .catch(err => {
-        btn.disabled = false; btn.textContent = '\u21bb Refresh (force live)';
+        btn.disabled = false; btn.textContent = '\u21bb Load';
         setStatus('Could not load: ' + err.message, 'err');
       });
   }
