@@ -265,7 +265,8 @@
         renderCompliance(result.data.rows, result.data.totals);
         renderPersonnel(result.data.rows, result.data.totals);
         const fetchedAt = new Date(result.data.fetchedAt);
-        document.getElementById('fetchedNote').textContent = 'Data as of: ' + fetchedAt.toLocaleString();
+        document.getElementById('fetchedNote').textContent =
+          'Data as of: ' + fetchedAt.toLocaleString() + '  |  Backend version: ' + (result.data.codeVersion || 'UNKNOWN - old Code.gs still deployed');
         setStatus('\u2713 Loaded from the source sheet.', 'ok');
       })
       .catch(err => {
