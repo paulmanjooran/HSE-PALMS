@@ -22,31 +22,27 @@
     padding: 22px 26px; box-shadow: 0 10px 30px rgba(30,40,60,0.10);
   }
   h1 { font-size: 19px; margin: 0 0 2px; text-align: center; }
+  h2.table-title { font-size: 14px; margin: 0 0 4px; font-family: 'Manrope'; }
   .sub { text-align: center; font-size: 12px; color: #8891a0; margin-bottom: 4px; }
-  .note { background: rgba(245,130,32,0.1); border: 1px solid rgba(245,130,32,0.3); border-radius: 12px; padding: 10px 16px; font-size: 12px; color: #8a4a0a; margin-bottom: 14px; }
-  .toprow { display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap; }
-  label { display: block; font-size: 11px; font-weight: 700; color: #8891a0; text-transform: uppercase; letter-spacing: .03em; margin-bottom: 4px; }
-  input, select { padding: 8px 11px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.1); font-size: 13px; background: rgba(255,255,255,0.7); }
-  table { width: 100%; border-collapse: separate; border-spacing: 0 6px; font-size: 12.5px; margin-top: 16px; }
+  .note { background: rgba(33,64,154,0.08); border: 1px solid rgba(33,64,154,0.25); border-radius: 12px; padding: 10px 16px; font-size: 12px; color: #1a2e6e; margin-bottom: 14px; }
+  .toprow { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: center; }
+  button { border: none; border-radius: 9px; padding: 9px 16px; font-family: 'Manrope'; font-weight: 700; font-size: 12.5px; cursor: pointer; }
+  #refreshBtn { background: linear-gradient(135deg, var(--orange), #ff9d4d); color: #fff; box-shadow: 0 4px 14px rgba(245,130,32,0.35); transition: background 0.2s; }
+  #refreshBtn:disabled { background: #aaa; box-shadow: none; cursor: not-allowed; }
+  .ghost-btn { background: #f2f4f6; color: var(--dark); }
+  table { width: 100%; border-collapse: separate; border-spacing: 0 6px; font-size: 12.5px; margin-top: 12px; }
   th { text-align: center; color: #8891a0; font-weight: 700; padding: 6px 8px; font-size: 10px; text-transform: uppercase; }
-  th.input-col { color: var(--blue); }
-  td { background: rgba(255,255,255,0.65); padding: 8px 8px; text-align: center; vertical-align: middle; }
+  td { background: rgba(255,255,255,0.65); padding: 9px 8px; text-align: center; vertical-align: middle; font-weight: 600; }
   td:first-child { border-radius: 8px 0 0 8px; text-align: left; font-family: 'Manrope'; font-weight: 800; }
   td:last-child { border-radius: 0 8px 8px 0; }
-  input.cell-input { width: 68px; padding: 6px 4px; border-radius: 6px; border: 1px solid rgba(33,64,154,0.25); background: rgba(255,255,255,0.8); text-align: center; font-size: 12.5px; font-weight: 600; }
-  .computed { font-weight: 700; }
   .compliance-pass { color: var(--green); font-weight: 800; }
   .compliance-fail { color: var(--red); font-weight: 800; }
   tr.total-row td { background: rgba(33,64,154,0.10); font-weight: 800; color: #16296b; }
   .legacy-flag { font-size: 9px; color: var(--orange); display: block; font-weight: 700; margin-top: 1px; cursor: help; }
-  button { border: none; border-radius: 9px; padding: 10px 18px; font-family: 'Manrope'; font-weight: 700; font-size: 13px; cursor: pointer; }
-  #saveBtn { background: linear-gradient(135deg, var(--orange), #ff9d4d); color: #fff; margin-top: 18px; box-shadow: 0 4px 14px rgba(245,130,32,0.4); transition: background 0.2s; }
-  #saveBtn:disabled { background: #aaa; box-shadow: none; cursor: not-allowed; }
-  #saveBtn.save-success { background: var(--green); box-shadow: 0 4px 14px rgba(46,125,50,0.4); }
-  .cell-input:disabled { opacity: 0.6; cursor: not-allowed; }
-  #status { margin-top: 12px; font-size: 13.5px; font-weight: 600; padding: 12px 16px; border-radius: 9px; display: none; }
+  #status { margin-top: 12px; font-size: 13px; font-weight: 600; padding: 10px 14px; border-radius: 9px; display: none; }
   #status.ok { display: block; background: #e8f5e9; color: #2e7d32; }
   #status.err { display: block; background: #fdecea; color: #c62828; }
+  .fetched-note { text-align: center; font-size: 10.5px; color: #8891a0; margin-top: 10px; }
 </style>
 <style>
   #loginGate {
@@ -157,174 +153,124 @@
 </script>
 <div id="appContent">
 <div class="card">
-  <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-    <h1>HSE : Manpower Ratio &mdash; Monthly Entry</h1>
-    <button type="button" onclick="location.reload()" style="border:none;background:#f2f4f6;border-radius:6px;padding:5px 10px;font-size:11px;font-weight:600;cursor:pointer;color:#4d555b;">&#8635; Refresh</button>
-  </div>
+  <h1>HSE : Manpower Ratio &mdash; Live Overview</h1>
   <div class="sub">ATNM PDO-ODC Contract &mdash; 1:50 and 1:100 HSE:Manpower compliance</div>
   <div class="note">
-    Entry is restricted to Admin and users on the permitted list set in Admin Control.
-    Your Employee ID is checked on submit - if you're not permitted, the save will be rejected.
+    Read-only - pulled live from the ODC HSE Organogram source sheet. No manual data entry on this screen
+    anymore. Results are cached for 5 minutes for fast loading; click Refresh to force the absolute latest.
   </div>
   <div class="toprow">
-    <div><label>Your Employee ID *</label><input type="text" id="enteredById" placeholder="e.g. 118022" required></div>
-    <div><label>Month *</label><input type="month" id="monthPicker" required></div>
-    <div><button id="loadBtn" onclick="loadMonth()" style="background:rgba(33,64,154,0.1);color:var(--blue);">Load / Refresh Month</button></div>
-    <div><button onclick="exportTableToCSV('#manpowerTable', 'HSE_Manpower_Ratio')" style="background:#f2f4f6;color:var(--dark);">&#8595; CSV</button></div>
-    <div><button onclick="exportToPDF('#manpowerExportCard', 'HSE_Manpower_Ratio')" style="background:#f2f4f6;color:var(--dark);">&#8595; PDF</button></div>
+    <button id="refreshBtn" onclick="loadLive(true)">&#8635; Refresh (force live)</button>
+    <button class="ghost-btn" onclick="exportTableToCSV('#complianceTable', 'HSE_Manpower_Ratio')">&#8595; Compliance CSV</button>
+    <button class="ghost-btn" onclick="exportToPDF('#manpowerExportCard', 'HSE_Manpower_Ratio')">&#8595; PDF (both tables)</button>
   </div>
+  <div id="status"></div>
 </div>
 
 <div class="card" id="manpowerExportCard">
-  <table id="manpowerTable">
+  <h2 class="table-title">Cluster Manpower Compliance</h2>
+  <table id="complianceTable">
     <thead>
       <tr>
-        <th rowspan="2">Cluster</th>
-        <th class="input-col" rowspan="2">Manpower</th>
-        <th rowspan="2">Req. 1:50</th>
-        <th rowspan="2">Req. 1:100<span class="legacy-flag" title="Formula = Manpower/100 + 0.5, carried over from the historical sheet. Unconfirmed against the actual contract clause.">&#9888; legacy +0.5</span></th>
-        <th class="input-col" rowspan="2">Omani HSEA</th>
-        <th class="input-col" rowspan="2">Road Safety Adv/Mgr</th>
-        <th rowspan="2">Total Omani+RS</th>
-        <th rowspan="2">National/Shift</th>
-        <th class="input-col" rowspan="2">Expat HSEA</th>
-        <th rowspan="2">Onsite Positions/Shift</th>
-        <th rowspan="2">1:50 Compliance</th>
-        <th rowspan="2">1:100 Compliance</th>
+        <th>Cluster</th>
+        <th>Manpower</th>
+        <th>Req. 1:50</th>
+        <th>Req. 1:100<span class="legacy-flag" title="Formula = Manpower/100 + 0.5, carried over from the historical sheet. Unconfirmed against the actual contract clause.">&#9888; legacy +0.5</span></th>
+        <th>Omani HSEA</th>
+        <th>Road Safety Adv/Mgr</th>
+        <th>Total Omani+RS</th>
+        <th>National/Shift</th>
+        <th>Expat HSEA</th>
+        <th>Onsite Positions/Shift</th>
+        <th>1:50 Compliance</th>
+        <th>1:100 Compliance</th>
       </tr>
     </thead>
-    <tbody id="tableBody"></tbody>
-    <tfoot><tr class="total-row" id="totalRow"></tr></tfoot>
+    <tbody id="complianceBody"></tbody>
+    <tfoot><tr class="total-row" id="complianceTotalRow"></tr></tfoot>
   </table>
-  <button id="saveBtn" onclick="submitMonth()">Save Month</button>
-  <div id="status"></div>
+
+  <h2 class="table-title" style="margin-top:28px;">HSE Personnel Summary (Omani | Road Safety | National)</h2>
+  <table id="personnelTable">
+    <thead>
+      <tr><th>Cluster</th><th>Omani HSEA</th><th>Road Safety</th><th>National Total (Omani + Road Safety)</th></tr>
+    </thead>
+    <tbody id="personnelBody"></tbody>
+    <tfoot><tr class="total-row" id="personnelTotalRow"></tr></tfoot>
+  </table>
+
+  <div class="fetched-note" id="fetchedNote"></div>
 </div>
 </div>
 
 <script>
   const BASE_URL = "https://script.google.com/macros/s/" + "AKfycbxY_ju_CjS-6vBox8XZ7dJe9Kt" + "HXpBcSEBSABxmrS1IGAfcd5O10qwJT" + "EN3JfskehJX" + "/exec";
-  const CLUSTERS = ["Marmul WD", "Marmul Projects", "Amal", "Nimr", "GB"];
 
   function setStatus(msg, cls) { const el = document.getElementById('status'); el.className = cls; el.textContent = msg; }
 
-  function buildRows(prefill) {
-    prefill = prefill || {};
-    const tbody = document.getElementById('tableBody');
-    tbody.innerHTML = CLUSTERS.map(c => {
-      const p = prefill[c] || {};
-      return `
-        <tr data-cluster="${c}">
-          <td>${c}</td>
-          <td><input type="number" class="cell-input in-manpower" min="0" value="${p.Manpower || 0}" oninput="recalc()"></td>
-          <td class="computed out-req50">0</td>
-          <td class="computed out-req100">0</td>
-          <td><input type="number" class="cell-input in-omani" min="0" value="${p.OmaniHSEA || 0}" oninput="recalc()"></td>
-          <td><input type="number" class="cell-input in-roadsafety" min="0" value="${p.RoadSafetyAdvisors || 0}" oninput="recalc()"></td>
-          <td class="computed out-totalomani">0</td>
-          <td class="computed out-natshift">0</td>
-          <td><input type="number" class="cell-input in-expat" min="0" value="${p.ExpatHSEA || 0}" oninput="recalc()"></td>
-          <td class="computed out-onsite">0</td>
-          <td class="computed out-comp50">0</td>
-          <td class="computed out-comp100">0</td>
-        </tr>
-      `;
-    }).join('');
-    recalc();
+  function renderCompliance(rows, totals) {
+    document.getElementById('complianceBody').innerHTML = rows.map(r => `
+      <tr>
+        <td>${r.cluster}</td>
+        <td>${r.manpower}</td>
+        <td>${r.req50.toFixed(2)}</td>
+        <td>${r.req100.toFixed(2)}</td>
+        <td>${r.omaniHSEA}</td>
+        <td>${r.roadSafety}</td>
+        <td>${r.totalOmaniRS}</td>
+        <td>${r.natShift}</td>
+        <td>${r.expatHSEA}</td>
+        <td>${r.onsite}</td>
+        <td class="${r.comp50 >= 0 ? 'compliance-pass' : 'compliance-fail'}">${r.comp50.toFixed(2)}</td>
+        <td class="${r.comp100 >= 0 ? 'compliance-pass' : 'compliance-fail'}">${r.comp100.toFixed(2)}</td>
+      </tr>
+    `).join('') || '<tr><td colspan="11" style="text-align:center;color:#8891a0;">No data available from the source sheet.</td></tr>';
+
+    if (totals) {
+      document.getElementById('complianceTotalRow').innerHTML = `
+        <td>TOTAL</td><td>${totals.manpower}</td><td>${totals.req50.toFixed(2)}</td><td>${totals.req100.toFixed(2)}</td>
+        <td>${totals.omaniHSEA}</td><td>${totals.roadSafety}</td><td>${totals.totalOmaniRS}</td><td>${totals.natShift}</td>
+        <td>${totals.expatHSEA}</td><td>${totals.onsite}</td>
+        <td class="${totals.comp50 >= 0 ? 'compliance-pass' : 'compliance-fail'}">${totals.comp50.toFixed(2)}</td>
+        <td class="${totals.comp100 >= 0 ? 'compliance-pass' : 'compliance-fail'}">${totals.comp100.toFixed(2)}</td>`;
+    }
   }
 
-  function recalc() {
-    const rows = document.querySelectorAll('#tableBody tr');
-    let t = { manpower: 0, req50: 0, req100: 0, omani: 0, roadsafety: 0, totalomani: 0, natshift: 0, expat: 0, onsite: 0, comp50: 0, comp100: 0 };
-    rows.forEach(row => {
-      const manpower = Number(row.querySelector('.in-manpower').value) || 0;
-      const omani = Number(row.querySelector('.in-omani').value) || 0;
-      const roadsafety = Number(row.querySelector('.in-roadsafety').value) || 0;
-      const expat = Number(row.querySelector('.in-expat').value) || 0;
-      const req50 = manpower / 50, req100 = manpower / 100 + 0.5;
-      const totalOmani = omani + roadsafety, natShift = Math.floor(omani / 2), onsite = natShift + expat;
-      const comp50 = onsite - req50, comp100 = onsite - req100;
+  function renderPersonnel(rows, totals) {
+    document.getElementById('personnelBody').innerHTML = rows.map(r => `
+      <tr>
+        <td>${r.cluster}</td>
+        <td>${r.omaniHSEA}</td>
+        <td>${r.roadSafety}</td>
+        <td>${r.totalOmaniRS}</td>
+      </tr>
+    `).join('') || '<tr><td colspan="4" style="text-align:center;color:#8891a0;">No data available.</td></tr>';
 
-      row.querySelector('.out-req50').textContent = req50.toFixed(2);
-      row.querySelector('.out-req100').textContent = req100.toFixed(2);
-      row.querySelector('.out-totalomani').textContent = totalOmani;
-      row.querySelector('.out-natshift').textContent = natShift;
-      row.querySelector('.out-onsite').textContent = onsite;
-      const c50 = row.querySelector('.out-comp50'); c50.textContent = comp50.toFixed(2); c50.className = 'computed ' + (comp50 >= 0 ? 'compliance-pass' : 'compliance-fail');
-      const c100 = row.querySelector('.out-comp100'); c100.textContent = comp100.toFixed(2); c100.className = 'computed ' + (comp100 >= 0 ? 'compliance-pass' : 'compliance-fail');
-
-      t.manpower += manpower; t.req50 += req50; t.req100 += req100; t.omani += omani; t.roadsafety += roadsafety;
-      t.totalomani += totalOmani; t.natshift += natShift; t.expat += expat; t.onsite += onsite; t.comp50 += comp50; t.comp100 += comp100;
-    });
-    document.getElementById('totalRow').innerHTML = `
-      <td>TOTAL</td><td>${t.manpower}</td><td>${t.req50.toFixed(2)}</td><td>${t.req100.toFixed(2)}</td>
-      <td>${t.omani}</td><td>${t.roadsafety}</td><td>${t.totalomani}</td><td>${t.natshift}</td><td>${t.expat}</td><td>${t.onsite}</td>
-      <td class="${t.comp50 >= 0 ? 'compliance-pass' : 'compliance-fail'}">${t.comp50.toFixed(2)}</td>
-      <td class="${t.comp100 >= 0 ? 'compliance-pass' : 'compliance-fail'}">${t.comp100.toFixed(2)}</td>`;
+    if (totals) {
+      document.getElementById('personnelTotalRow').innerHTML =
+        `<td>TOTAL</td><td>${totals.omaniHSEA}</td><td>${totals.roadSafety}</td><td>${totals.totalOmaniRS}</td>`;
+    }
   }
 
-  function loadMonth() {
-    const month = document.getElementById('monthPicker').value;
-    if (!month) { setStatus('Pick a month first.', 'err'); return; }
-    fetch(BASE_URL + '?action=manpowerForMonth&month=' + encodeURIComponent(month))
-      .then(r => r.json())
-      .then(rows => {
-        const prefill = {};
-        (rows || []).forEach(r => prefill[r.Cluster] = r);
-        buildRows(prefill);
-        setStatus(rows.length ? '\u2713 Confirmed: ' + month + ' is saved and loaded from the sheet.' : 'No data yet for ' + month + ' - starting blank.', 'ok');
-      })
-      .catch(err => setStatus('Could not load: ' + err.message, 'err'));
-  }
+  function loadLive(force) {
+    const btn = document.getElementById('refreshBtn');
+    btn.disabled = true; btn.textContent = force ? 'Pulling live...' : 'Loading...';
+    setStatus('Fetching from the source sheet...', 'ok');
 
-  function setInputsLocked(locked) {
-    document.querySelectorAll('.cell-input').forEach(el => el.disabled = locked);
-  }
-
-  function submitMonth() {
-    const enteredById = document.getElementById('enteredById').value.trim();
-    const month = document.getElementById('monthPicker').value;
-    if (!enteredById) { setStatus('Enter your Employee ID.', 'err'); return; }
-    if (!month) { setStatus('Pick a month.', 'err'); return; }
-
-    const entries = Array.from(document.querySelectorAll('#tableBody tr')).map(row => ({
-      cluster: row.dataset.cluster,
-      manpower: row.querySelector('.in-manpower').value,
-      omaniHSEA: row.querySelector('.in-omani').value,
-      roadSafety: row.querySelector('.in-roadsafety').value,
-      expatHSEA: row.querySelector('.in-expat').value
-    }));
-
-    const btn = document.getElementById('saveBtn');
-    btn.disabled = true; btn.textContent = 'Saving...'; btn.classList.remove('save-success');
-    setInputsLocked(true);
-    setStatus('Saving to the sheet...', 'ok');
-
-    fetch(BASE_URL, { method: 'POST', body: JSON.stringify({
-      action: 'submitManpower', payload: { month: month, enteredById: enteredById, entries: entries }
-    })})
+    fetch(BASE_URL + '?action=manpowerLiveSnapshot' + (force ? '&force=1' : ''))
       .then(r => r.json())
       .then(result => {
-        setInputsLocked(false);
-        if (!result.success) {
-          btn.disabled = false; btn.textContent = 'Save Month';
-          setStatus('Error: ' + result.error, 'err');
-          return;
-        }
-        // Success: show a clear green confirmation on the button itself, then
-        // re-fetch this exact month straight from the server (not just trusting
-        // the form's own state) so what's on screen is PROVEN to match the sheet.
-        btn.textContent = '\u2713 Saved';
-        btn.classList.add('save-success');
-        setStatus('Saved ' + result.month + ' - reloading to confirm...', 'ok');
-        loadMonth();
-        setTimeout(() => {
-          btn.disabled = false; btn.textContent = 'Save Month'; btn.classList.remove('save-success');
-        }, 2000);
+        btn.disabled = false; btn.textContent = '\u21bb Refresh (force live)';
+        if (!result.success) { setStatus('Error: ' + result.error, 'err'); return; }
+        renderCompliance(result.data.rows, result.data.totals);
+        renderPersonnel(result.data.rows, result.data.totals);
+        const fetchedAt = new Date(result.data.fetchedAt);
+        document.getElementById('fetchedNote').textContent = 'Data as of: ' + fetchedAt.toLocaleString();
+        setStatus('\u2713 Loaded from the source sheet.', 'ok');
       })
       .catch(err => {
-        setInputsLocked(false);
-        btn.disabled = false; btn.textContent = 'Save Month';
-        setStatus('Failed: ' + err.message, 'err');
+        btn.disabled = false; btn.textContent = '\u21bb Refresh (force live)';
+        setStatus('Could not load: ' + err.message, 'err');
       });
   }
 
@@ -366,10 +312,7 @@
   }
 
   function onGateUnlocked() {
-    const now = new Date();
-    document.getElementById('monthPicker').value = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
-    buildRows();
-    loadMonth();
+    loadLive(false);
   }
 </script>
 </body>
