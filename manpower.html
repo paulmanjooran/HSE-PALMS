@@ -238,6 +238,11 @@
         <td>${totals.expatHSEA}</td><td>${totals.onsite}</td>
         <td class="${totals.comp50 >= 0 ? 'compliance-pass' : 'compliance-fail'}">${totals.comp50}</td>
         <td class="${totals.comp100 >= 0 ? 'compliance-pass' : 'compliance-fail'}">${totals.comp100}</td>`;
+    } else {
+      // Clear stale totals from a previous successful load - without this, an
+      // empty-data result left the LAST real total row sitting there looking
+      // like current data, which is actively misleading, not just incomplete.
+      document.getElementById('complianceTotalRow').innerHTML = '';
     }
   }
 
@@ -254,6 +259,8 @@
     if (totals) {
       document.getElementById('personnelTotalRow').innerHTML =
         `<td>TOTAL</td><td>${totals.omaniHSEA}</td><td>${totals.roadSafety}</td><td>${totals.totalOmaniRS}</td>`;
+    } else {
+      document.getElementById('personnelTotalRow').innerHTML = '';
     }
   }
 
@@ -282,6 +289,12 @@
           renderCompliance([], null);
           renderPersonnel([], null);
           document.getElementById('fetchedNote').textContent = '';
+
+          if (result.data.monthExistsButManpowerBlank) {
+            setStatus(month + ' exists in the sheet, but the Manpower column itself is still blank for every cluster that month - fill that in at the source, then reload. (Other fields like Omani/Road Safety being filled in isn\'t enough on its own - every ratio here is calculated FROM Manpower.)', 'err');
+            return;
+          }
+
           const found = result.data.availableMonthsFound || [];
           const foundMsg = found.length
             ? ' Months this scan actually found in the sheet: ' + found.join(', ')
