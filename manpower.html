@@ -282,7 +282,11 @@
           renderCompliance([], null);
           renderPersonnel([], null);
           document.getElementById('fetchedNote').textContent = '';
-          setStatus('No data found in the source sheet for ' + month + ' - it may be a future month not yet filled in, or outside the sheet\'s range.', 'err');
+          const found = result.data.availableMonthsFound || [];
+          const foundMsg = found.length
+            ? ' Months this scan actually found in the sheet: ' + found.join(', ')
+            : ' This scan found no month labels in the sheet at all - something deeper may be wrong.';
+          setStatus('No data found in the source sheet for ' + month + '.' + foundMsg, 'err');
           return;
         }
 
