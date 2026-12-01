@@ -938,11 +938,11 @@ function buildManpowerComplianceHtml_(manpower) {
     <tr>
       <td class="ws-cluster-cell">${r.cluster}</td>
       <td>${r.manpower}</td>
-      <td>${r.req50.toFixed(2)}</td>
-      <td>${r.req100.toFixed(2)}</td>
+      <td>${r.req50}</td>
+      <td>${r.req100}</td>
       <td>${r.onsite}</td>
-      <td class="${r.comp50 >= 0 ? 'mp-compliance-pass' : 'mp-compliance-fail'}">${r.comp50.toFixed(2)}</td>
-      <td class="${r.comp100 >= 0 ? 'mp-compliance-pass' : 'mp-compliance-fail'}">${r.comp100.toFixed(2)}</td>
+      <td class="${r.comp50 >= 0 ? 'mp-compliance-pass' : 'mp-compliance-fail'}">${r.comp50}</td>
+      <td class="${r.comp100 >= 0 ? 'mp-compliance-pass' : 'mp-compliance-fail'}">${r.comp100}</td>
     </tr>
   `).join('');
 
@@ -965,10 +965,10 @@ function buildManpowerComplianceHtml_(manpower) {
         <tbody>${rows}</tbody>
         <tfoot>
           <tr>
-            <td>TOTAL</td><td>${t.manpower}</td><td>${t.req50.toFixed(2)}</td><td>${t.req100.toFixed(2)}</td>
+            <td>TOTAL</td><td>${t.manpower}</td><td>${t.req50}</td><td>${t.req100}</td>
             <td>${t.onsite}</td>
-            <td class="${t.comp50 >= 0 ? 'mp-compliance-pass' : 'mp-compliance-fail'}">${t.comp50.toFixed(2)}</td>
-            <td class="${t.comp100 >= 0 ? 'mp-compliance-pass' : 'mp-compliance-fail'}">${t.comp100.toFixed(2)}</td>
+            <td class="${t.comp50 >= 0 ? 'mp-compliance-pass' : 'mp-compliance-fail'}">${t.comp50}</td>
+            <td class="${t.comp100 >= 0 ? 'mp-compliance-pass' : 'mp-compliance-fail'}">${t.comp100}</td>
           </tr>
         </tfoot>
       </table>
